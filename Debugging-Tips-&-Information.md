@@ -15,13 +15,6 @@ or you can use an environment variable, e.g.:
 ```
 export EDU_CUDA_THREAD_COUNT=1
 ```
-## Cuda Thread Context Switching
-cuda-edu uses "fibers" to emulate cuda threads. Each cuda block is executed by a single operating system thread, and within that thread are as many fibers as there are cuda threads for that cuda block. Each fiber has its own stack and can store the values of its registers (its context) when it's not currently executing. When one cuda thread pauses execution and another takes its place as the executing thread, that is called a context switch.
-
-A cuda thread context switch will occur under two circumstances: your code has called *__syncthreads()*, or a value has been written to a buffer (e.g. shared memory). When a cuda thread reaches an invocation of *__synchthreads()*, it enters a *Sync* state and pauses its execution until all cuda threads in the block have also entered a *Sync* state. When a cuda thread writes to a buffer, like shared memory, it enters a *SyncWarp* state until all other threads in its warp have also entered a *SyncWarp* state. The warp syncing is necessary because, on a real GPU, the threads in a warp execute in parallel. It is necessary for cuda-edu to pause a thread that has written to a buffer so that the other threads in its warp can see the new value, as if they're all executing at the same time.
-
-This context switching is problematic for a debugger if you're single-stepping through your kernel because the debugger doesn't expect the stack frame to change from one line to the next.
-
 ## Pointer Guards
 
 When cuda-edu converts your Cuda source code into C++, it inserts code that protects your pointers with "guards". Guards intercept your requests to dereference a pointer and query the cuda-edu memory system to determine if the dereferenced address is valid. A declaration in your original code like:
@@ -58,3 +51,10 @@ When printed out in your debugger, it will look something like the following:
 {data2 = {{data = {0, 0, 0, 0}}, {data = {0, 0, 0, 0}}, {data = {0, 0, 0, 0}}, {data = {0, 0, 0, 0}}}}
 ```
 *data2* is the 2-dimensional data in the array guard, and each *data* field is a 1-dimensional array guard. The array elements are layed out in memory exactly as if the guards weren't present. That is, the guards don't effect the memory footprint.
+
+## Cuda Thread Context Switching
+cuda-edu uses "fibers" to emulate cuda threads. Each cuda block is executed by a single operating system thread, and within that thread are as many fibers as there are cuda threads for that cuda block. Each fiber has its own stack and can store the values of its registers (its context) when it's not currently executing. When one cuda thread pauses execution and another takes its place as the executing thread, that is called a context switch.
+
+A cuda thread context switch will occur under two circumstances: your code has called *__syncthreads()*, or a value has been written to a buffer (e.g. shared memory). When a cuda thread reaches an invocation of *__synchthreads()*, it enters a *Sync* state and pauses its execution until all cuda threads in the block have also entered a *Sync* state. When a cuda thread writes to a buffer, like shared memory, it enters a *SyncWarp* state until all other threads in its warp have also entered a *SyncWarp* state. The warp syncing is necessary because, on a real GPU, the threads in a warp execute in parallel. It is necessary for cuda-edu to pause a thread that has written to a buffer so that the other threads in its warp can see the new value, as if they're all executing at the same time.
+
+This context switching is problematic for a debugger if you're single-stepping through your kernel because the debugger doesn't expect the stack frame to change from one line to the next.
