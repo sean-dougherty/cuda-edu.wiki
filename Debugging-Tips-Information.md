@@ -1,6 +1,6 @@
-# Debugging Tips
+# Debugging Tips/Information
 
-This document provides advice on how to debug your homework within cuda-edu. It currently assumes that you'll be using a command-line debugger. In the future, a similar document will be made for GUI debuggers.
+This document provides information on how to debug your homework within cuda-edu. It currently assumes that you'll be using a command-line debugger. In the future, a similar document will be made for GUI debuggers.
 
 ## Single-Threaded Debugging
 
@@ -8,6 +8,12 @@ By default, cuda-edu will use multiple OS threads to execute your kernel -- typi
 ```
 export EDU_CUDA_THREAD_COUNT=1
 ```
+## Cuda Thread Context Switching
+cuda-edu uses "fibers" to emulate cuda threads. Each cuda block is executed by a single operating system thread, and within that thread are as many fibers as there are cuda threads for that cuda block. Each fiber has its own stack and can store the values of its registers (its context) when it's not currently executing. When one cuda thread pauses execution and another takes its place as the executing thread, that is called a context switch.
+
+A cuda thread context switch will occur under two circumstances: your code has called *__syncthreads()*, or a value has been written to a buffer (e.g. shared memory). When a cuda thread reaches an invocation of *__synchthreads()*, it enters a *Sync* state and pauses its execution until all cuda threads in the block have also entered a *Sync* state. When a cuda thread writes to a buffer, like shared memory, it enters a *SyncWarp* state until all other threads in its warp have also entered a *SyncWarp* state. The warp syncing is necessary because, on a real GPU, the threads in a warp execute in parallel. It is necessary for cuda-edu to pause a thread that has written to a buffer so that the other threads in its warp can see the new value, as if they're all executing at the same time.
+
+This context switching is problematic for a debugger if you're single-stepping through your kernel because the debugger doesn't expect the stack frame to change from one line to the next.
 
 ## Pointer Guards
 
