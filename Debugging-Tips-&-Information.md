@@ -1,8 +1,17 @@
 This document provides information on how to debug your homework within cuda-edu. It currently assumes that you'll be using a command-line debugger. In the future, a similar document will be made for GUI debuggers.
 
+## Printing from Your Kernel
+Sometimes it's useful to put a trace/print in your kernel, which can be done via such mechanisms as *wbLog()*, *printf()*, or *cout*. If you do put a trace in your kernel, keep in mind you'll want to remove it prior to submitting to the real WebGPU. If your trace code is left in your kernel, it will most likely cause a compiler error.
+
+Also, if you're going to print from your kernel, it would be a good idea to use a single OS thread so that your output doesn't get garbled. Please see the following section on [Single-Threaded-Debugging](#single-threaded-debugging).
+
 ## Single-Threaded Debugging
 
-By default, cuda-edu will use multiple OS threads to execute your kernel -- typically one thread per CPU core. This is generally desirable, in that it will reduce execution time and allow you to test code that uses functions like *atomicAdd()*. However, it can make debugging difficult to have multiple threads hitting a breakpoint in your kernel. To limit the number of OS threads to one, you can either use the *-s* flag of the *run* script, or you can use an environment variable, e.g.:
+By default, cuda-edu will use multiple OS threads to execute your kernel -- typically one thread per CPU core. This is generally desirable, in that it will reduce execution time and allow you to test code that uses functions like *atomicAdd()*. However, it can make debugging difficult to have multiple threads hitting a breakpoint in your kernel. To limit the number of OS threads to one, you can either use the *-s* flag of the *run* script, e.g.:
+```
+./run -s 0
+```
+or you can use an environment variable, e.g.:
 ```
 export EDU_CUDA_THREAD_COUNT=1
 ```
