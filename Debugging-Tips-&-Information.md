@@ -9,7 +9,7 @@ Also, if you're going to print from your kernel, it would be a good idea to use 
 
 By default, cuda-edu will use multiple OS threads to execute your kernel -- typically one thread per CPU core. This is generally desirable, in that it will reduce execution time and allow you to test code that uses functions like *atomicAdd()*. However, it can make debugging difficult to have multiple threads hitting a breakpoint in your kernel. To limit the number of OS threads to one, you can either use the *-s* flag of the *run* script, e.g.:
 ```
-./run -s 0
+./run -gs 0
 ```
 or you can use an environment variable, e.g.:
 ```
