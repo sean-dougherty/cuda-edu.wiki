@@ -1,5 +1,3 @@
-# Debugging Tips & Information
-
 This document provides information on how to debug your homework within cuda-edu. It currently assumes that you'll be using a command-line debugger. In the future, a similar document will be made for GUI debuggers.
 
 ## Single-Threaded Debugging
