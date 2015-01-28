@@ -15,8 +15,27 @@ or you can use an environment variable, e.g.:
 ```
 export EDU_CUDA_THREAD_COUNT=1
 ```
-## Pointer Guards
+## Stepping through Your Kernel
+Currently, stepping through your kernel one line at a time is problematic. I'm working on a nice plugin for gdb and lldb that will make things friendly. The problem is the cuda thread / fiber context is potentially changing from one line to the next, which the debugger doesn't expect (see the section on [Cuda Thread Context Switching](cuda-thread-context-switching). If you try to single-step through your kernel in GDB, you'll see scary messages like:
+```
+Warning:
+Cannot insert breakpoint 0.
+Cannot access memory at address 0x1043b2ff
 
+0xb7faf811 in longjmp (env=0xb7c97094, val=1) at ../nptl/sysdeps/pthread/pt-longjmp.c:25
+25	../nptl/sysdeps/pthread/pt-longjmp.c: No such file or directory.
+```
+To get around this, set a temporary breakpoint at the next line and continue. For example, if you want to step through the kernel using thread (0,0,0) and you're currently on line 19 and want to step to line 20, use a command like the following:
+
+**GDB**
+```
+tbreak 20 if threadIdx.x == 0 && threadIdx.y == 0 && threadIdx.z == 0
+cont
+```
+
+When you want to step to the subsequent line, you shouldn't have to retype everything. Just press the up arrow twice and edit the text to contain the desired line.
+
+## Pointer Guards
 When cuda-edu converts your Cuda source code into C++, it inserts code that protects your pointers with "guards". Guards intercept your requests to dereference a pointer and query the cuda-edu memory system to determine if the dereferenced address is valid. A declaration in your original code like:
 ```
 float *host_src;
