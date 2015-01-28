@@ -16,7 +16,7 @@ or you can use an environment variable, e.g.:
 export EDU_CUDA_THREAD_COUNT=1
 ```
 ## Stepping through Your Kernel
-Currently, stepping through your kernel one line at a time is problematic. I'm working on a nice plugin for gdb and lldb that will make things friendly. The problem is the cuda thread / fiber context is potentially changing from one line to the next, which the debugger doesn't expect (see the section on [Cuda Thread Context Switching](cuda-thread-context-switching). If you try to single-step through your kernel in GDB, you'll see scary messages like:
+Currently, stepping through your kernel one line at a time is problematic. I'm working on a nice plugin for gdb and lldb that will make things friendly. The problem is the cuda thread / fiber context is potentially changing from one line to the next, which the debugger doesn't expect (see the section on [Cuda Thread Context Switching](cuda-thread-context-switching)). If you try to single-step through your kernel in GDB, you'll see scary messages like:
 ```
 Warning:
 Cannot insert breakpoint 0.
