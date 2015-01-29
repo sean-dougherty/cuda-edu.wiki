@@ -1,5 +1,8 @@
 This document provides information on how to debug your homework within cuda-edu. It currently assumes that you'll be using a command-line debugger. In the future, a similar document will be made for GUI debuggers.
 
+## threadIdx & blockIdx
+Due to limitations of some platforms, the threadIdx and blockIdx values have to be stored in local variables that cuda-edua injects into your \_\_global\_\_ and \_\_device\_\_ functions. The local variables don't receive their true values until your function executes its first statement. So, if you were to set a breakpoint on your kernel and then use your debugger to look at the values of threadIdx/blockIdx, their contents would be garbage. Once you execute your first statement, their values should become valid.
+
 ## Printing from Your Kernel
 Sometimes it's useful to put a trace/print in your kernel, which can be done via such mechanisms as *wbLog()*, *printf()*, or *cout*. If you do put a trace in your kernel, keep in mind you'll want to remove it prior to submitting to the real WebGPU. If your trace code is left in your kernel, it will most likely cause a compiler error.
 
