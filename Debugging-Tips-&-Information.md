@@ -1,7 +1,7 @@
 This document provides information on how to debug your homework within cuda-edu. It currently assumes that you'll be using a command-line debugger. In the future, a similar document will be made for GUI debuggers.
 
 ## threadIdx & blockIdx
-Due to limitations of some platforms, the threadIdx and blockIdx values have to be stored in local variables that cuda-edua injects into your \_\_global\_\_ and \_\_device\_\_ functions. The local variables don't receive their true values until you enter your function. So, if you were to set a breakpoint on your kernel and then use your debugger to look at the values of threadIdx/blockIdx, their contents would be garbage. Once you step to your first statement, their values should become valid.
+Due to limitations of some platforms, the threadIdx and blockIdx values have to be stored in local variables that cuda-edu injects into your \_\_global\_\_ and \_\_device\_\_ functions. The local variables don't receive their true values until you enter your function. So, if you were to set a breakpoint on your kernel and then use your debugger to look at the values of threadIdx/blockIdx, their contents would be garbage. Once you step to your first statement, their values should become valid.
 
 To clarify, your first statement is going to see the correct values for threadIdx/blockIdx. You're just not going to see the correct values from your debugger until you are at your first statement.
 
