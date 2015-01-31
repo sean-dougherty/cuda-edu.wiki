@@ -5,20 +5,6 @@ Sometimes it's useful to put a trace/print in your kernel, which can be done via
 
 Also, if you're going to print from your kernel, it would be a good idea to use a single OS thread so that your output doesn't get garbled. This can be accomplished with the -s flag of the run script.
 
-## Breaking on a Specific Thread
-cuda-edu provides a couple convenience functions, sometimes referred to as *index predicates*, that help in creating breakpoint conditions:
-
-* *ist(unsigned x, unsigned y, unsigned z)* - Returns true if the current threadIdx is {x,y,z}
-* *isb(unsigned x, unsigned y, unsigned z)* - Returns true if the current blockIdx is {x,y,z}
-
-These two predicates can then be used in your debugger to break on a specific thread. For example, to break at mp.cu:20 for thread {0,1,2} of the current block issue the following (in gdb):
-```
-break 20 if ist(0,1,2)
-```
-You can also combine the two, such as:
-```
-break 20 if ist(0,1,2) && isb(1,0,0)
-```
 ## threadIdx & blockIdx
 Due to limitations of some platforms, the threadIdx and blockIdx values have to be stored in local variables that cuda-edu injects into your \_\_global\_\_ and \_\_device\_\_ functions. The local variables don't receive their true values until you enter your function. So, if you were to set a breakpoint on your kernel and then use your debugger to look at the values of threadIdx/blockIdx, their contents would be garbage. Once you step to your first statement, their values should become valid.
 
