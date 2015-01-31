@@ -93,4 +93,4 @@ After this script runs, you should see a message like the following at the end:
 
 If you see the message that the unit tests have passed, then you have a working installation. Yay! If the unit tests didn't pass, then please let me know: cuda-edu@mail.com.
 
-Now you're ready to run the homework/mps. Please see the Running on POSIX page.
+Now you're ready to run the homework/mps. Please see the [Running on POSIX page](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX).
