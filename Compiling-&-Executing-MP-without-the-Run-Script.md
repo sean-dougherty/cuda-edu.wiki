@@ -19,3 +19,10 @@ The only argument is a directory containing the MP input/output files. For examp
 [~/cuda-edu/mp/1]$ ls data/0
 input0.raw  input1.raw  output.raw
 ```
+
+## Setting Number of OS Threads
+The number of OS threads is controlled by the environment variable *EDU_CUDA_THREAD_COUNT*. So, for example, if you wanted to run with a single thread, you would execute:
+```
+export EDU_CUDA_THREAD_COUNT=1
+./mp data/0
+```
