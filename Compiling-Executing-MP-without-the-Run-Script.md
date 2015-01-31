@@ -16,7 +16,6 @@ example: ./mp data/2
 ```
 The only argument is a directory containing the MP input/output files. For example:
 ```
-[laptop /tmp/cuda-edu/mp/1]$ ls data/0
+[~/cuda-edu/mp/1]$ ls data/0
 input0.raw  input1.raw  output.raw
-[laptop /tmp/cuda-edu/mp/1]$ 
 ```
