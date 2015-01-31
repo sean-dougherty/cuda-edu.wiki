@@ -1,5 +1,9 @@
 This page explains how to use an interactive debugger via the run script.
 
+Please be sure to check out pages specific to your environment:
+* [GDB (Linux & Windows)](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-with-GDB-%28Linux-&-Windows%29)
+* [LLDB (Mac)](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-with-LLDB-%28Mac%29)
+
 ## Run with Debugger
 The *run* script can be told to launch your program with gdb/lldb via the *-g* flag:
 ```
