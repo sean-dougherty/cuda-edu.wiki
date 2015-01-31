@@ -12,4 +12,5 @@ Welcome to the cuda-edu wiki. Please use the following table of contents to find
 ## Debugging
 * [Running with a Debugger](https://github.com/sean-dougherty/cuda-edu/wiki/Running-with-a-debugger)
 * [GDB (Linux & Windows)](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-with-GDB-%28Linux-&-Windows%29)
+* [LLDB (Mac)](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-with-LLDB-%28Mac%29)
 * [Debugging Tips](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-Tips-&-Information)
