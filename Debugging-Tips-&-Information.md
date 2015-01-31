@@ -3,7 +3,7 @@ This document provides information on how to debug your homework within cuda-edu
 ## Printing from Your Kernel
 Sometimes it's useful to put a trace/print in your kernel, which can be done via such mechanisms as *wbLog()*, *printf()*, or *cout*. If you do put a trace in your kernel, keep in mind you'll want to remove it prior to submitting to the real WebGPU. If your trace code is left in your kernel, it will most likely cause a compiler error.
 
-Also, if you're going to print from your kernel, it would be a good idea to use a single OS thread so that your output doesn't get garbled. Please see the following section on [Single-Threaded-Debugging](#single-threaded-debugging).
+Also, if you're going to print from your kernel, it would be a good idea to use a single OS thread so that your output doesn't get garbled. This can be accomplished with the -s flag of the run script.
 
 ## Breaking on a Specific Thread
 cuda-edu provides a couple convenience functions, sometimes referred to as *index predicates*, that help in creating breakpoint conditions:
