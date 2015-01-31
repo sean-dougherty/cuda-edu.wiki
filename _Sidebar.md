@@ -1,0 +1,14 @@
+[Home](https://github.com/sean-dougherty/cuda-edu/wiki)
+
+Installing
+* [Linux](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Linux)
+* [Mac](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Mac)
+* [Windows](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Windows)
+
+Running
+* [./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
+* [direct](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
+
+Debugging
+* [General](https://github.com/sean-dougherty/cuda-edu/wiki/Running-with-a-debugger)
+* [Tips](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-Tips-&-Information)
