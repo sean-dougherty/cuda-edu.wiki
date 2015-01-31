@@ -1,1 +1,14 @@
-An article on debugging should be available very soon.
+Welcome to the cuda-edu wiki. Please use the following table of contents to find the page you need:
+
+## Getting Started
+* [Installing on Linux](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Linux)
+* [Installing on Mac](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Mac)
+* [Installing on Windows](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Windows)
+
+## Compiling/Executing Homework
+* [Running in POSIX Shell](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
+* [Compiling/Executing without run script](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
+
+## Debugging
+* [Running with a Debugger](https://github.com/sean-dougherty/cuda-edu/wiki/Running-with-a-debugger)
+* [Debugging Tips](https://github.com/sean-dougherty/cuda-edu/wiki/Debugging-Tips-&-Information)
