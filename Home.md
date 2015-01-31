@@ -6,8 +6,8 @@ Welcome to the cuda-edu wiki. Please use the following table of contents to find
 * [Installing on Windows](https://github.com/sean-dougherty/cuda-edu/wiki/Getting-Started-on-Windows)
 
 ## Compiling/Executing Homework
-* [Running in POSIX Shell](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
-* [Compiling/Executing without run script](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
+* [Running via the ./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
+* [Compiling/Executing without ./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
 
 ## Debugging
 * [Running with a Debugger](https://github.com/sean-dougherty/cuda-edu/wiki/Running-with-a-debugger)
