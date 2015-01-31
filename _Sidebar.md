@@ -7,7 +7,7 @@ Installing
 
 Running
 * [./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
-* [direct](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
+* [Without ./run](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
 
 Debugging
 * [General](https://github.com/sean-dougherty/cuda-edu/wiki/Running-with-a-debugger)
