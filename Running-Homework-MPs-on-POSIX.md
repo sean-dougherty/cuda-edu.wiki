@@ -121,4 +121,4 @@ EXAMPLES
 ```
 
 ## Running with a debugger
-Before you start debugging your homework, please see the page on using a debugger.
+Before you start debugging your homework, please see the [page on using a debugger](https://github.com/sean-dougherty/cuda-edu/wiki/Running-with-a-debugger).
