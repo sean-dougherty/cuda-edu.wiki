@@ -24,9 +24,6 @@ Due to limitations of some platforms, the threadIdx and blockIdx values have to 
 
 To clarify, your first statement is going to see the correct values for threadIdx/blockIdx. You're just not going to see the correct values from your debugger until you are at your first statement.
 
-## Stepping through Your Kernel
-Currently, stepping through your kernel one line at a time is problematic. I'm working on a nice plugin for gdb and lldb that will make things friendly. The problem is the cuda thread / fiber context is potentially changing from one line to the next (see the section on [Cuda Thread Context Switching](cuda-thread-context-switching)). In the case of GDB, this will result in error messages and a confused debugger. In the case of LLDB, this will result in switch to a different cuda thread.
-
 ## Pointer Guards
 When cuda-edu converts your Cuda source code into C++, it inserts code that protects your pointers with "guards". Guards intercept your requests to dereference a pointer and query the cuda-edu memory system to determine if the dereferenced address is valid. A declaration in your original code like:
 ```
