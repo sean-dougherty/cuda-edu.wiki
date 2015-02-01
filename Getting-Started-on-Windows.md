@@ -18,3 +18,5 @@ It is recommended that you select the option to create a shortcut to Cygwin in y
 Once you have installed those packages, you should be able to start the *Cygwin Terminal* from your Start Menu. Once that executes, you should see a terminal application.
 
 From this point, you can follow the generic [POSIX instructions](https://github.com/sean-dougherty/cuda-edu/wiki/Installing-on-POSIX).
+
+*Did I miss anything in these instructions? If so, please let me know: cuda-edu@mail.com*
