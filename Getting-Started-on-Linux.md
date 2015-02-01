@@ -7,4 +7,6 @@ for your distro.*
 sudo apt-get install git g++ python3 libclang-dev
 ```
 
+*If you install on a non-Debian-like system, please tell me your distro and the command you used to install all the packages so I can update this wiki. Contact me: cuda-edu@mail.com*
+
 Now proceed to the [POSIX installation instructions](https://github.com/sean-dougherty/cuda-edu/wiki/Installing-on-POSIX).
