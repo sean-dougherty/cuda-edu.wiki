@@ -7,6 +7,7 @@ Welcome to the cuda-edu wiki. Please use the following table of contents to find
 
 ## Compiling/Executing Homework
 * [Running via the ./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
+* [MP Identity and Logical Name](https://github.com/sean-dougherty/cuda-edu/wiki/MP-Identity-and-Logical-Name)
 * [Compiling/Executing without ./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
 
 ## Debugging
