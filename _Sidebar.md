@@ -7,6 +7,7 @@ Installing
 
 Running
 * [./run Script](https://github.com/sean-dougherty/cuda-edu/wiki/Running-Homework-MPs-on-POSIX)
+* [MP Identity/Name](https://github.com/sean-dougherty/cuda-edu/wiki/MP-Identity-and-Logical-Name)
 * [Without ./run](https://github.com/sean-dougherty/cuda-edu/wiki/Compiling-&-Executing-MP-without-the-Run-Script)
 
 Debugging
