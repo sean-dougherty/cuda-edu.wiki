@@ -1,9 +1,15 @@
 This page describes how to compile and run your homework problems. It assumes you have already installed cuda-edu and that you are in a Terminal and within the cuda-edu installation directory.
 
+To better understand the mp directory structure and to learn the identity/directory of a given MP, please refer to the [MP Identity Reference](https://github.com/sean-dougherty/cuda-edu/wiki/MP-Identity-and-Logical-Name).
+
 ## Run MP0 (Device Query)
 First, move into the mp0 directory:
 ```
 cd mp/0
+```
+Alternatively, we could have changed to that directory via its logical name:
+```
+cd mp-named/device-query
 ```
 Note that this directory contains a file named *mp.cu*, which is the code that you'll see on WebGPU.
 
