@@ -1,4 +1,4 @@
-cuda-edu on Windows requires Cygwin, which is essentially a POSIX compatibility layer that allows software to treat Windows as if it were a Unix-like system. To install, go to [Cygwin's install page](https://cygwin.com/install.html) or use [this direct link to the 32-bit installer](https://cygwin.com/setup-x86.exe). Little testing has been done on 64-bit systems, so it is encouraged that you install the 32-bit version, for now.
+cuda-edu on Windows requires Cygwin, which is essentially a POSIX compatibility layer that allows software to treat Windows as if it were a Unix-like system. To install, go to [Cygwin's install page](https://cygwin.com/install.html) or use [this direct link to the 32-bit installer](https://cygwin.com/setup-x86.exe).
 
 It is recommended that you choose the default install directory, although this shouldn't be necessary. Once you have gone through the installation steps of choosing a server and selecting an install directory,
 you'll be allowed to select which packages to install. At a minimum, you'll need to install:
