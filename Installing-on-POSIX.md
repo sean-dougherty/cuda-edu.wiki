@@ -3,6 +3,8 @@ This page contains cuda-edu installation for POSIX-like systems (e.g. Linux, Mac
 The following instructions assume that you have a Terminal/Shell open and that you are in the directory under which you wish to install cuda-edu. If you're currently in the directory *~/*, then these instructions will result in cuda-edu being installed within *~/cuda-edu*.
 
 ## Download the source
+*Warning! Students have encountered problems when trying to download the source as a zip. Please use the recommended `git clone` method that follows.*
+
 Issue the following command in your terminal:
 ```
 git clone https://github.com/sean-dougherty/cuda-edu.git
